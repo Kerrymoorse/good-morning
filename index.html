@@ -180,6 +180,11 @@ h1 em{font-style:normal;font-weight:400}
 
 /* ---------- tick off ---------- */
 .card-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.card-body{z-index:3;pointer-events:none}
+.card-link2{pointer-events:auto;align-self:flex-start;margin-top:2px;font-size:11px;letter-spacing:.02em;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:var(--ink);text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card-link2:hover{background:rgba(255,255,255,.3)}
+.card-link2:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .card-link:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .tick{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
   color:transparent;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -201,11 +206,32 @@ h1 em{font-style:normal;font-weight:400}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .toast{pointer-events:auto}
 .toast:not(.show){pointer-events:none}
+.docs{columns:3 250px;column-gap:34px}
+.dgroup{break-inside:avoid;margin-bottom:26px}
+.dgroup h3{font-family:var(--f-cond);font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);margin:0 0 6px}
+.dgroup ul{list-style:none;margin:0;padding:0}
+.dgroup li{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px}
+.dgroup li a{flex:1;min-width:0;color:var(--ink-soft);text-decoration:none;font-size:15px;font-weight:300;padding:10px 0;line-height:1.3}
+.dgroup li a:hover,.dgroup li a:focus-visible{color:var(--ink)}
+.dgroup li a small{display:block;font-size:12px;color:var(--ink-faint)}
+.dx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--ink-faint);font:inherit;font-size:16px;line-height:1;cursor:pointer;opacity:.35;transition:opacity .2s,background .2s}
+.dgroup li:hover .dx,.dx:focus-visible{opacity:1}
+.dx:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+@media (hover:none){.dx{opacity:.6}}
+.dconfirm{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;font-size:14px;color:var(--ink)}
+.dconfirm button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink)}
+.dconfirm .dyes{border-color:rgba(255,160,140,.55);color:#ffc2b5}
+.docs-foot{margin:0;font-size:13px;color:var(--ink-faint)}
+.docs-foot button{background:none;border:0;padding:0;font:inherit;color:var(--glow);text-decoration:underline;cursor:pointer}
 .toast button{margin-left:10px;background:none;border:0;padding:0;color:var(--glow);font:inherit;font-weight:500;cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.card.leaving,.card.collapse{transition:none!important}}
 .toplink{font-family:var(--f-cond);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:10px 2px;align-self:center;transition:color .25s}
 .toplink:hover{color:var(--ink)}
 .toplink:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:4px}
+.toplinks{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 12px;align-self:center}
+.toplinks .toplink{align-self:auto}
+.tl-sep{color:var(--ink-faint);font-size:12px}
+@media (max-width:560px){.toplinks{gap:0 6px;flex-wrap:nowrap}.toplinks .toplink{letter-spacing:.06em;font-size:10.5px;padding:10px 0}.tl-sep{font-size:10px}}
 
 /* ---------- readability: a soft dark glow that hugs the greeting and the phrase ---------- */
 .hero,.vhero{position:relative;isolation:isolate;width:fit-content}
@@ -221,7 +247,12 @@ h1{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 18px rgba(0,0,0,.35),0 2px 40px r
 
 <main class="page">
   <header class="top">
-    <a class="toplink" href="ventures.html">Ventures</a>
+    <nav class="toplinks" aria-label="Quick links">
+      <a class="toplink" href="https://claude.ai/artifact/D2NgnoggVHxs3GWLZPzLL8" target="_blank" rel="noopener">Support Hub</a><span class="tl-sep" aria-hidden="true">|</span>
+      <a class="toplink" href="https://membership-ops-fs.lovable.app" target="_blank" rel="noopener">Member Ops</a><span class="tl-sep" aria-hidden="true">|</span>
+      <a class="toplink" href="https://fs-support-desk.replit.app/" target="_blank" rel="noopener">Studio</a><span class="tl-sep" aria-hidden="true">|</span>
+      <a class="toplink" href="ventures.html">Ventures</a>
+    </nav>
     <div class="wx" id="wx" hidden>
       <svg id="wxIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg>
       <div class="wx-t" id="wxTemp"></div>
@@ -259,6 +290,11 @@ h1{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 18px rgba(0,0,0,.35),0 2px 40px r
     <div class="block">
       <p class="sub">Quick open</p>
       <nav class="apps" id="apps" aria-label="Quick open"></nav>
+    </div>
+    <div class="block" id="docsBlock">
+      <p class="sub">Handy docs</p>
+      <div class="docs" id="docs"></div>
+      <p class="docs-foot" id="docsFoot" hidden></p>
     </div>
   </div>
 </section>
@@ -375,14 +411,36 @@ const PHRASES = [
    3. Task tiles. Clicking opens a new Claude chat with the
       command already typed in — press Enter to start.
    ========================================================= */
+const SUPPORT_HUB = "https://claude.ai/artifact/D2NgnoggVHxs3GWLZPzLL8";
 const TASKS = [
   {key:"triage",cmd:"/triage",title:"Triage",kicker:"Inbox · Gmail",photo:"d2",slots:[3,11]},
   {key:"slack",cmd:"/slack-update",title:"Slack update",kicker:"HighLevel tickets",photo:"k3"},
   {key:"whatsapp",cmd:"/whatsapp-reply-queue",title:"WhatsApp",kicker:"Reply queue",photo:"r1"},
   {key:"facebook",cmd:"/fs-facebook-group-check",title:"Facebook group",kicker:"Community check",photo:"g3"},
   {key:"loops",cmd:"/open-loops-sweep",title:"Open loops",kicker:"Commitments sweep",photo:"c2"},
+  /* Support process, after triage and the Slack update. These four are keyed to the same run as triage
+     (run:"triage"), stay hidden until their reveal rule is met, and sit at the start of the list
+     in this order whenever they're showing (top:1..4). */
+  {key:"audit",cmd:"/audit-and-todo",title:"Audit",kicker:"Support hub",photo:"n2",run:"triage",top:1,
+    line:"Check every card, then build the agent list.",
+    reveal:()=>isTicked(taskByKey("triage"))&&isTicked(taskByKey("slack"))},
+  {key:"agents",cmd:"",label:"Support Hub",url:SUPPORT_HUB,title:"Start the agents",kicker:"Claude in Chrome",photo:"k1",run:"triage",top:2,
+    line:"Tap 'Wait for agent', then paste each prompt into its own Claude in Chrome tab.",
+    reveal:()=>isTicked(taskByKey("audit"))},
+  {key:"hubreplies",cmd:"",label:"Support Hub",url:SUPPORT_HUB,title:"First support hub replies",kicker:"Send and decide",photo:"g1",run:"triage",top:3,
+    line:"Send the 'Send now' emails, then make your decisions.",
+    link2:{label:"Slack sheet",url:"https://drive.google.com/file/d/1DHzaWmt_K83BqRgxq3rzz-15nAbSAbGJ/view?usp=drivesdk"},
+    reveal:()=>isTicked(taskByKey("audit"))},
+  /* the agents save their own reports into the Support Hub (database collection "agentreports"), so this chat reads them from there */
+  {key:"finish",cmd:"Read the agent reports saved in my Support Hub (https://claude.ai/artifact/D2NgnoggVHxs3GWLZPzLL8, the agentreports collection, status \"new\"). Update the hub cards with them, mark each report as used, re-run the audit on those cards, and tell me what is ready to send. For anything still blocked or unproven, mark the card Blocked, say in one line what is missing, and add a new agent to the To-do list to re-investigate it.",
+    label:"Claude chat",title:"Finish and send",kicker:"Agent reports",photo:"s2",run:"triage",top:4,
+    link2:{label:"Support Hub",url:SUPPORT_HUB},
+    line:"The agents' reports are in the hub. Press Enter, then send.",
+    reveal:()=>isTicked(taskByKey("agents"))},
 ];
 const claudeLink = cmd => "https://claude.ai/new?q=" + encodeURIComponent(cmd) + "&surface=cowork&composer=mini";
+function taskByKey(k){ return TASKS.find(t=>t.key===k); }
+function taskHref(task){ return task.url || claudeLink(task.cmd); }
 
 /* =========================================================
    4. Calendar feed — paste your Google Apps Script web app
@@ -546,12 +604,16 @@ function startFx(m){
 
 /* ---------- task cards ---------- */
 const pad=n=>String(n).padStart(2,"0");
-function slotOf(task){ if(!task.slots) return null; const h=london().h; return h<task.slots[0]?0:h<task.slots[1]?1:2; }
+/* a card with run:"triage" uses the triage card's run (Run 1 / Run 2), so each triage run gets a fresh set */
+function slotSrc(task){ return task.run ? taskByKey(task.run) : task; }
+function slotOf(task){ const s=slotSrc(task); if(!s.slots) return null; const h=london().h; return h<s.slots[0]?0:h<s.slots[1]?1:2; }
 function tickKey(task){ const t=london(), sl=slotOf(task); return `gm:tick:${t.date}:${task.key}`+(sl?`:${sl}`:""); }
+function startKey(task){ const t=london(); return `gm:start:${t.date}:${task.key}`+(slotSrc(task).slots?`:${slotOf(task)}`:""); }
 function isTicked(task){ return !!store.get(tickKey(task)); }
+function isRevealed(task){ try{ return !task.reveal || !!task.reveal(); }catch(e){ return false; } }
 function slotState(task){
-  const t=london();
-  const started=store.get(`gm:start:${t.date}:${task.key}`+(task.slots?`:${slotOf(task)}`:""));
+  const started=store.get(startKey(task));
+  if(task.line) return {state:started?"idle":"ready",text:started?`Started ${started} · ${task.line}`:task.line};
   if(!task.slots) return started?{state:"idle",text:`Started ${started}`}:{state:"idle",text:"Run anytime"};
   const [s1,s2]=task.slots, sl=slotOf(task);
   if(sl===0) return {state:"waiting",text:`Run 1 ready at ${pad(s1)}:00`};
@@ -560,17 +622,19 @@ function slotState(task){
 let shownKeys=null;
 function renderCards(){
   const track=$("track");
-  const visible=TASKS.filter(t=>!isTicked(t)), keys=visible.map(t=>t.key).join(",");
+  const open=TASKS.filter(t=>!isTicked(t)&&isRevealed(t));
+  const visible=[...open.filter(t=>t.top).sort((a,b)=>a.top-b.top), ...open.filter(t=>!t.top)], keys=visible.map(t=>t.key).join(",");
   if(keys!==shownKeys && !track.querySelector(".leaving")){
     shownKeys=keys; track.textContent="";
     visible.forEach(task=>{
       const c=document.createElement("div");
       c.className="card"+(window.cardsRevealed?" in":""); c.dataset.key=task.key;
       c.innerHTML=`<img alt="" loading="lazy" onerror="this.remove()" src="${photoUrl(P[task.photo],520)}">
-        <span class="card-cmd">${task.cmd}</span>
+        <span class="card-cmd">${task.label||task.cmd}</span>
         <span class="card-body"><span class="card-kicker">${task.kicker}</span><span class="card-title">${task.title}</span>
-        <span class="card-status"><span class="dot"></span><span class="st"></span></span></span>
-        <a class="card-link" href="${claudeLink(task.cmd)}" target="_blank" rel="noopener"></a>
+        <span class="card-status"><span class="dot"></span><span class="st"></span></span>
+        ${task.link2?`<a class="card-link2" href="${task.link2.url}" target="_blank" rel="noopener">${task.link2.label} ↗</a>`:""}</span>
+        <a class="card-link" href="${taskHref(task)}" target="_blank" rel="noopener"></a>
         <button class="tick" type="button" aria-label="Tick off ${task.title} for today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
       c.querySelector(".card-link").addEventListener("click",()=>onLaunch(task));
       c.querySelector(".tick").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();tickOff(task,c);});
@@ -588,7 +652,7 @@ function renderCards(){
     const card=track.querySelector(`[data-key="${task.key}"]`); if(!card) return;
     const s=slotState(task);
     card.dataset.state=s.state; card.querySelector(".st").textContent=s.text;
-    card.querySelector(".card-link").setAttribute("aria-label",`${task.title}: ${s.text}. Opens Claude with ${task.cmd} typed in.`);
+    card.querySelector(".card-link").setAttribute("aria-label",`${task.title}: ${s.text}. `+(task.url?`Opens the ${task.label||"page"} in a new tab.`:`Opens Claude with ${task.label?"the prompt":task.cmd} typed in.`));
     if(s.state==="ready") ready++;
   });
   $("readyCount").textContent = !visible.length ? "all done" : ready ? `${ready} ready now` : `${visible.length} to do`;
@@ -596,9 +660,10 @@ function renderCards(){
 }
 function onLaunch(task){
   const t=london(), stamp=`${pad(t.h)}:${pad(t.m)}`;
-  store.set(`gm:start:${t.date}:${task.key}`+(task.slots?`:${slotOf(task)}`:""), stamp);
+  store.set(startKey(task), stamp);
+  if(task.url){ toast(`Opening the ${task.label||"page"}.`); setTimeout(renderCards,300); return; }
   try{navigator.clipboard.writeText(task.cmd)}catch(e){}
-  toast(`Opening Claude with ${task.cmd} typed in. Press Enter to start.`);
+  toast(task.label?`Opening Claude with the prompt typed in. Press Enter to start.`:`Opening Claude with ${task.cmd} typed in. Press Enter to start.`);
   setTimeout(renderCards,300);
 }
 
@@ -609,7 +674,7 @@ function tickOff(task,card){
   card.classList.add("ticked");
   const r=card.querySelector(".tick").getBoundingClientRect();
   leafBurst(r.left+r.width/2, r.top+r.height/2, card.getBoundingClientRect());
-  const later=task.slots && slotOf(task)===1 ? `until Run 2 at ${pad(task.slots[1])}:00` : "until tomorrow";
+  const src=slotSrc(task), later=src.slots && slotOf(task)===1 ? `until Run 2 at ${pad(src.slots[1])}:00` : "until tomorrow";
   setTimeout(()=>card.classList.add("leaving"), reduce?0:380);
   setTimeout(()=>card.classList.add("collapse"), reduce?0:1000);
   setTimeout(()=>{ shownKeys=null; card.remove(); renderCards(); }, reduce?50:1500);
@@ -699,6 +764,72 @@ function renderApps(){
   });
 }
 
+/* ---------- Handy docs: x hides one (asks first, with Undo). Hidden ones can be brought back at the bottom. ---------- */
+const DOCS = [
+  {group:"Every day",items:[
+    {id:"hub",name:"Support Hub",note:"Emails, decisions and the agent to-do list",url:"https://claude.ai/artifact/D2NgnoggVHxs3GWLZPzLL8"},
+    {id:"loops",name:"Open Loops",note:"Promises and follow-ups",url:"https://claude.ai/artifact/1TUdcfPppbsupH8X1SPqQ3"},
+    {id:"features",name:"Feature requests: turn on tracker",url:"https://claude.ai/artifact/AwJTNEvTiti166Ee38PcVJ"},
+    {id:"buyers",name:"Claude Hub buyers: access check",url:"https://claude.ai/artifact/2Av3LM1C3e6RtLdCHvDwGQ"}]},
+  {group:"Affiliates and accounts",items:[
+    {id:"amid",name:"Affiliate am_id Directory",url:"https://claude.ai/artifact/B77GYscfX1xt2RBJm5aviR"},
+    {id:"bank",name:"Affiliate bank details tracker",url:"https://claude.ai/artifact/6QN8LDDDMQ22PTodYRzdzS"},
+    {id:"aiaudit",name:"AI permissions audit",note:"Accounts to work through",url:"https://claude.ai/artifact/FJDqBsW7pTzKAJFLyXUFtB"}]},
+  {group:"Reference",items:[
+    {id:"roadmap",name:"Roadmap master",note:"Every roadmap and how they link",url:"https://claude.ai/artifact/6YJmYzppViGDjyRydxQECm"},
+    {id:"pack",name:"FS Hub resource pack v2",note:"SOPs and training",url:"https://claude.ai/artifact/BRAn4WA2Yo7C5esWj8PbQ1"},
+    {id:"style",name:"Sales Email Style Guide",url:"https://claude.ai/artifact/UYMNGGB8RVCcry85Mg9auK"},
+    {id:"aioff",name:"How to turn off each AI option",url:"https://claude.ai/artifact/PmN98YRXtYiDBm7MF1FPAx"},
+    {id:"apps",name:"Every app and how they connect",url:"https://claude.ai/artifact/Li61zyHDDf8ugTYHVY1Yed"},
+    {id:"hubhow",name:"Support Hub: how it works",url:"https://claude.ai/artifact/G8zZpVX2J7a22TkNFtjZiK"}]},
+  {group:"Projects in progress",items:[
+    {id:"fixlist",name:"Claude Hub launch fix list",url:"https://claude.ai/artifact/UjyU16GKHMaNwSMoLtN2LU"},
+    {id:"phase2",name:"Hub Phase 2: Connected Journeys",url:"https://claude.ai/artifact/9v9c7HxnysnTttDJFcxamr"}]},
+];
+const DOCS_HIDDEN = "gm:docs:hidden";
+function hiddenDocs(){ const h=store.get(DOCS_HIDDEN); return Array.isArray(h)?h:[]; }
+function setHidden(h){ store.set(DOCS_HIDDEN,h); renderDocs(); }
+function docRow(d){
+  const li=document.createElement("li");
+  const a=document.createElement("a"); a.href=d.url; a.target="_blank"; a.rel="noopener"; a.textContent=d.name;
+  if(d.note){ const sm=document.createElement("small"); sm.textContent=d.note; a.appendChild(sm); }
+  const x=document.createElement("button"); x.type="button"; x.className="dx"; x.textContent="\u00d7";
+  x.setAttribute("aria-label","Remove "+d.name+" from this list"); x.title="Remove from this list";
+  x.onclick=()=>{
+    const c=document.createElement("div"); c.className="dconfirm";
+    c.innerHTML='<span></span><button type="button" class="dyes">Remove</button><button type="button" class="dno">Keep</button>';
+    c.querySelector("span").textContent="Remove \u201c"+d.name+"\u201d?";
+    li.replaceChildren(c); c.querySelector(".dno").focus();
+    c.querySelector(".dno").onclick=()=>renderDocs();
+    c.querySelector(".dyes").onclick=()=>{
+      const h=hiddenDocs(); if(!h.includes(d.id)) h.push(d.id); setHidden(h);
+      toast("Removed "+d.name+".",()=>setHidden(hiddenDocs().filter(i=>i!==d.id)));
+    };
+  };
+  li.append(a,x); return li;
+}
+function renderDocs(){
+  const box=$("docs"), foot=$("docsFoot"); if(!box) return;
+  const h=hiddenDocs(); box.replaceChildren();
+  DOCS.forEach(g=>{
+    const items=g.items.filter(d=>!h.includes(d.id)); if(!items.length) return;
+    const div=document.createElement("div"); div.className="dgroup";
+    const h3=document.createElement("h3"); h3.textContent=g.group;
+    const ul=document.createElement("ul"); items.forEach(d=>ul.appendChild(docRow(d)));
+    div.append(h3,ul); box.appendChild(div);
+  });
+  const all=DOCS.flatMap(g=>g.items), gone=all.filter(d=>h.includes(d.id));
+  foot.hidden=!gone.length; foot.replaceChildren();
+  if(gone.length){
+    foot.append(gone.length+" removed. ");
+    const b=document.createElement("button"); b.type="button"; b.textContent="Bring them back";
+    b.onclick=()=>{ const list=document.createElement("span"); foot.replaceChildren("Bring back: ");
+      gone.forEach((d,i)=>{ const r=document.createElement("button"); r.type="button"; r.textContent=d.name;
+        r.onclick=()=>setHidden(hiddenDocs().filter(x=>x!==d.id)); foot.append(r); if(i<gone.length-1) foot.append(" \u00b7 "); }); };
+    foot.appendChild(b);
+  }
+}
+
 /* ---------- scroll transition: photo lifts away, day rises in ---------- */
 function setupScrollFx(){
   const bg=$("bg"), fx=$("fx"), hero=document.querySelector(".hero"), deck=document.querySelector(".deck"), top=document.querySelector(".top"); const cue=document.querySelector(".scroll-cue");
@@ -728,7 +859,7 @@ function setupScrollFx(){
 }
 
 /* ---------- boot ---------- */
-tickClock(); renderCards(); typeGreeting(); loadCalendar(); renderApps(); setupScrollFx(); setInterval(loadCalendar,15*60*1000);
+tickClock(); renderCards(); typeGreeting(); loadCalendar(); renderApps(); renderDocs(); setupScrollFx(); setInterval(loadCalendar,15*60*1000);
 showBackground(true);
 loadWeather().then(()=>showBackground());
 setInterval(()=>{tickClock();renderCards();},20*1000);
